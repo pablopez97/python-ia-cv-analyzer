@@ -6,16 +6,16 @@ def extraer_texto_pdf(archivo_pdf):
         pdf_reader = PyPDF2.PdfReader(BytesIO(archivo_pdf.read()))
         texto_completo = ""
 
-        for numero_pagina, pagina in enumerate(pdf_reader.pages,1): #FOR PARA RECORRER CADA UNA DE LAS PAGINAS DEL PDF
+        for numero_pagina, pagina in enumerate(pdf_reader.pages, 1):
             texto_pagina = pagina.extract_text()
             if texto_pagina.strip():
-                texto_completo += f"\n--- PAGINA {numero_pagina} ---\n"
-                texto_pagina += texto_pagina + "\n"
-    
+                texto_completo += f"\n--- PÁGINA {numero_pagina} ---\n"
+                texto_completo += texto_pagina + "\n"
+        
         texto_completo = texto_completo.strip()
 
         if not texto_completo:
-            return "Error: EL PDF PARECE ESTAR VACÍO O CONTENER SOLO IMÁGENES."
+            return "Error: El PDF parece estar vacío o contener solo imágenes."
         
         return texto_completo
     
